@@ -1,0 +1,17 @@
+// DSCH 2.7a
+// 20-05-2025 14:02:54
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\example.sch
+
+module example( in1,out1);
+ input in1;
+ output out1;
+ not #(17) inv(w2,in1);
+ and #(16) and2(out1,w2,w2);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 in1=~in1;
+
+// Simulation parameters
+// in1 CLK 10 10

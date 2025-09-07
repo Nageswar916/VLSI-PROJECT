@@ -1,0 +1,30 @@
+USER SYMBOL by DSCH 2.7a
+DATE 03-06-2025 10:43:53
+SYM  #sym27
+BB(0,0,40,40)
+TITLE 10 -2  #sym27
+MODEL 6000
+REC(5,5,30,30)
+PIN(0,10,0.00,0.00)K
+PIN(0,20,0.00,0.00)J
+PIN(15,40,0.00,0.00)clk2
+PIN(40,10,2.00,1.00)Q_
+PIN(40,20,2.00,1.00)Q
+LIG(0,10,5,10)
+LIG(0,20,5,20)
+LIG(15,35,15,40)
+LIG(35,10,40,10)
+LIG(35,20,40,20)
+LIG(5,5,5,35)
+LIG(5,5,35,5)
+LIG(35,5,35,35)
+LIG(35,35,5,35)
+VLG module sym27( K,J,clk2,Q_,Q);
+VLG  input K,J,clk2;
+VLG  output Q_,Q;
+VLG  nand #(27) nand2(Q_,w3,Q);
+VLG  nand #(27) nand2(Q,Q_,w4);
+VLG  nor #(13) nor3(w3,clk2,K,Q);
+VLG  nand #(13) nand3(w4,Q_,J,clk2);
+VLG endmodule
+FSYM

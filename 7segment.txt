@@ -1,0 +1,60 @@
+// DSCH 2.7a
+// 21-05-2025 14:23:24
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\7segment.sch
+
+module 7segment( p,s,r,q,g,f,b,c,
+ a,e,d);
+ input p,s,r,q;
+ output g,f,b,c,a,e,d;
+ or #(16) or2(d,w1,w2);
+ not #(10) inv(w5,r);
+ and #(16) and3(w2,q,s,w5);
+ and #(16) and2(w9,r,w8);
+ not #(10) inv(w10,s);
+ not #(10) inv(w11,q);
+ and #(16) and2(w12,w10,w11);
+ not #(10) inv(w13,s);
+ or #(16) or2(w16,w14,p);
+ and #(16) and2(w14,w13,r);
+ not #(10) inv(w8,q);
+ or #(19) or3(w1,w16,w12,w9);
+ or #(19) or3(c,w17,w18,s);
+ not #(10) inv(w18,r);
+ or #(16) or2(w17,p,q);
+ or #(16) or2(b,w20,w21);
+ xnor #(16) xnor2(w21,r,s);
+ or #(16) or2(w20,w23,p);
+ not #(10) inv(w23,q);
+ or #(16) or2(a,w24,w25);
+ xnor #(16) xnor2(w25,q,s);
+ not #(17) inv(w27,r);
+ not #(17) inv(w28,s);
+ and #(16) and2(w30,w28,w27);
+ not #(10) inv(w31,s);
+ and #(16) and2(w32,r,w31);
+ or #(16) or2(f,w33,w34);
+ or #(16) or2(w36,w27,w28);
+ and #(16) and2(w34,q,w36);
+ or #(16) or2(w33,p,w30);
+ or #(16) or2(w24,p,r);
+ or #(16) or2(w37,p,w32);
+ or #(16) or2(g,w37,w38);
+ xor #(16) xor2(w38,q,r);
+ not #(10) inv(w40,q);
+ and #(16) and2(e,w41,w42);
+ or #(16) or2(w41,w40,r);
+ not #(10) inv(w42,s);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 p=~p;
+#2000 s=~s;
+#4000 r=~r;
+#8000 q=~q;
+
+// Simulation parameters
+// p CLK 10 10
+// s CLK 20 20
+// r CLK 40 40
+// q CLK 80 80

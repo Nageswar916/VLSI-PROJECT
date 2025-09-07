@@ -1,0 +1,129 @@
+DSCH 2.7a
+VERSION 22-05-2025 15:08:04
+BB(0,0,40,90)
+SYM  #4
+BB(0,0,40,90)
+TITLE 10 -2  #4 bit multiplier
+MODEL 6000
+PROP                                                                                                                                                                                                           
+REC(5,5,30,80,r)
+VIS 5
+PIN(0,80,0.000,0.000)kbd11
+PIN(0,70,0.000,0.000)kbd12
+PIN(0,60,0.000,0.000)kbd13
+PIN(0,50,0.000,0.000)kbd14
+PIN(0,40,0.000,0.000)kbd21
+PIN(0,30,0.000,0.000)kbd22
+PIN(0,20,0.000,0.000)kbd23
+PIN(0,10,0.000,0.000)kbd24
+PIN(40,10,2.000,1.000)display17
+PIN(40,20,2.000,1.000)display16
+PIN(40,30,2.000,1.000)display15
+PIN(40,40,2.000,1.000)display14
+PIN(40,50,2.000,1.000)display13
+PIN(40,60,2.000,1.000)display12
+PIN(40,70,2.000,1.000)display11
+PIN(40,80,2.000,1.000)display10
+LIG(0,80,5,80)
+LIG(0,70,5,70)
+LIG(0,60,5,60)
+LIG(0,50,5,50)
+LIG(0,40,5,40)
+LIG(0,30,5,30)
+LIG(0,20,5,20)
+LIG(0,10,5,10)
+LIG(35,10,40,10)
+LIG(35,20,40,20)
+LIG(35,30,40,30)
+LIG(35,40,40,40)
+LIG(35,50,40,50)
+LIG(35,60,40,60)
+LIG(35,70,40,70)
+LIG(35,80,40,80)
+LIG(5,5,5,85)
+LIG(5,5,35,5)
+LIG(35,5,35,85)
+LIG(35,85,5,85)
+VLG  module 4 bit multiplier( kbd11,kbd12,kbd13,kbd14,kbd21,kbd22,kbd23,kbd24,
+VLG   display17,display16,display15,display14,display13,display12,display11,display10);
+VLG   input kbd11,kbd12,kbd13,kbd14,kbd21,kbd22,kbd23,kbd24;
+VLG   output display17,display16,display15,display14,display13,display12,display11,display10;
+VLG   wire w49,w50,w51,w52,w53,w54,w55,w56;
+VLG   wire w57,w58,w59,w60,w61,w62,w63,w64;
+VLG   wire w65,w66,w67,w68,w69,w70,w71,w72;
+VLG   wire w73,w74,w75,w76,w77,w78,w79,w80;
+VLG   and #(16) and2(display10,kbd11,kbd21);
+VLG   and #(23) and2(w17,kbd12,kbd21);
+VLG   and #(23) and2(w18,kbd11,kbd22);
+VLG   and #(30) and2(w20,kbd13,kbd21);
+VLG   and #(23) and2(w21,kbd22,kbd12);
+VLG   and #(23) and2(w22,kbd11,kbd23);
+VLG   and #(23) and2(w26,kbd11,kbd24);
+VLG   and #(23) and2(w27,kbd14,kbd21);
+VLG   and #(30) and2(w28,kbd13,kbd22);
+VLG   and #(23) and2(w29,kbd12,kbd23);
+VLG   and #(30) and2(w35,kbd14,kbd24);
+VLG   and #(23) and2(w36,kbd13,kbd23);
+VLG   and #(23) and2(w37,kbd12,kbd24);
+VLG   and #(30) and2(w43,kbd14,kbd23);
+VLG   and #(30) and2(w44,kbd13,kbd24);
+VLG   and #(23) and2(w48,kbd14,kbd24);
+VLG   and #(29) and2_ha1(w19,w18,w17);
+VLG   xor #(15) xor2_ha2(display11,w17,w18);
+VLG   xor #(15) xor2_fu3(w49,w19,w20);
+VLG   xor #(22) xor2_fu4(w23,w49,w21);
+VLG   xor #(15) xor2_fu5(w50,w19,w20);
+VLG   and #(15) and2_fu6(w51,w21,w50);
+VLG   and #(15) and2_fu7(w52,w20,w19);
+VLG   or #(29) or2_fu8(w24,w51,w52);
+VLG   and #(29) and2_ha9(w25,w22,w23);
+VLG   xor #(15) xor2_ha10(display12,w23,w22);
+VLG   xor #(15) xor2_fu11(w53,w24,w25);
+VLG   xor #(29) xor2_fu12(w30,w53,w27);
+VLG   xor #(15) xor2_fu13(w54,w24,w25);
+VLG   and #(15) and2_fu14(w55,w27,w54);
+VLG   and #(15) and2_fu15(w56,w25,w24);
+VLG   or #(29) or2_fu16(w31,w55,w56);
+VLG   xor #(15) xor2_fu17(w57,w30,w28);
+VLG   xor #(22) xor2_fu18(w32,w57,w29);
+VLG   xor #(15) xor2_fu19(w58,w30,w28);
+VLG   and #(15) and2_fu20(w59,w29,w58);
+VLG   and #(15) and2_fu21(w60,w28,w30);
+VLG   or #(29) or2_fu22(w33,w59,w60);
+VLG   and #(22) and2_ha23(w34,w26,w32);
+VLG   xor #(15) xor2_ha24(display13,w32,w26);
+VLG   xor #(15) xor2_fu25(w61,w31,w33);
+VLG   xor #(29) xor2_fu26(w38,w61,w34);
+VLG   xor #(15) xor2_fu27(w62,w31,w33);
+VLG   and #(15) and2_fu28(w63,w34,w62);
+VLG   and #(15) and2_fu29(w64,w33,w31);
+VLG   or #(22) or2_fu30(w39,w63,w64);
+VLG   xor #(15) xor2_fu31(w65,w38,w35);
+VLG   xor #(22) xor2_fu32(w40,w65,w36);
+VLG   xor #(15) xor2_fu33(w66,w38,w35);
+VLG   and #(15) and2_fu34(w67,w36,w66);
+VLG   and #(15) and2_fu35(w68,w35,w38);
+VLG   or #(29) or2_fu36(w41,w67,w68);
+VLG   and #(29) and2_ha37(w42,w37,w40);
+VLG   xor #(15) xor2_ha38(display14,w40,w37);
+VLG   xor #(15) xor2_fu39(w69,w41,w42);
+VLG   xor #(22) xor2_fu40(w45,w69,w39);
+VLG   xor #(15) xor2_fu41(w70,w41,w42);
+VLG   and #(15) and2_fu42(w71,w39,w70);
+VLG   and #(15) and2_fu43(w72,w42,w41);
+VLG   or #(29) or2_fu44(w46,w71,w72);
+VLG   xor #(15) xor2_fu45(w73,w43,w44);
+VLG   xor #(15) xor2_fu46(display15,w73,w45);
+VLG   xor #(15) xor2_fu47(w74,w43,w44);
+VLG   and #(15) and2_fu48(w75,w45,w74);
+VLG   and #(15) and2_fu49(w76,w44,w43);
+VLG   or #(29) or2_fu50(w47,w75,w76);
+VLG   xor #(15) xor2_fu51(w77,w46,w47);
+VLG   xor #(15) xor2_fu52(display16,w77,w48);
+VLG   xor #(15) xor2_fu53(w78,w46,w47);
+VLG   and #(15) and2_fu54(w79,w48,w78);
+VLG   and #(15) and2_fu55(w80,w47,w46);
+VLG   or #(15) or2_fu56(display17,w79,w80);
+VLG  endmodule
+FSYM
+FFIG C:\Users\cttc\Desktop\NAGESWAR VLSI\4bitmultiplier.sym

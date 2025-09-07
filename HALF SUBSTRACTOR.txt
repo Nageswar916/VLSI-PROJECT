@@ -1,0 +1,20 @@
+// DSCH 2.7a
+// 22-05-2025 15:35:04
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\HALF SUBSTRACTOR.sch
+
+module HALF SUBSTRACTOR( A,B,SUB,BOW);
+ input A,B;
+ output SUB,BOW;
+ xor #(16) xor2(SUB,A,B);
+ not #(10) inv(w4,A);
+ and #(16) and2(BOW,B,w4);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 A=~A;
+#2000 B=~B;
+
+// Simulation parameters
+// A CLK 10 10
+// B CLK 20 20

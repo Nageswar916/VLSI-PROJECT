@@ -1,0 +1,65 @@
+USER SYMBOL by DSCH 2.7a
+DATE 05-05-2025 23:38:26
+SYM  #MUX2.1
+BB(0,0,60,100)
+TITLE 10 -2  #MUX2.1
+MODEL 6000
+REC(5,5,50,90)
+PIN(0,10,0.00,0.00)in4
+PIN(35,100,0.00,0.00)S2
+PIN(25,100,0.00,0.00)S1
+PIN(15,100,0.00,0.00)S0
+PIN(0,50,0.00,0.00)in8
+PIN(0,20,0.00,0.00)in5
+PIN(0,30,0.00,0.00)in6
+PIN(0,40,0.00,0.00)in7
+PIN(0,60,0.00,0.00)in9
+PIN(0,70,0.00,0.00)in10
+PIN(0,80,0.00,0.00)in11
+PIN(60,50,2.00,1.00)Y0
+LIG(0,10,5,10)
+LIG(35,95,35,100)
+LIG(25,95,25,100)
+LIG(15,95,15,100)
+LIG(0,50,5,50)
+LIG(0,20,5,20)
+LIG(0,30,5,30)
+LIG(0,40,5,40)
+LIG(0,60,5,60)
+LIG(0,70,5,70)
+LIG(0,80,5,80)
+LIG(55,50,60,50)
+LIG(5,5,5,95)
+LIG(5,5,55,5)
+LIG(55,5,55,95)
+LIG(55,95,5,95)
+VLG module MUX2.1( in4,S2,S1,S0,in8,in5,in6,in7,
+VLG  in9,in10,in11,Y0);
+VLG  input in4,S2,S1,S0,in8,in5,in6,in7;
+VLG  input in9,in10,in11;
+VLG  output Y0;
+VLG  and #(16) and2(w3,in4,w2);
+VLG  and #(16) and3(w2,w4,w5,w6);
+VLG  not #(31) inv(w6,S0);
+VLG  not #(31) inv(w5,S1);
+VLG  not #(31) inv(w4,S2);
+VLG  and #(16) and2(w13,in5,w12);
+VLG  and #(16) and3(w12,w6,w5,S2);
+VLG  and #(16) and3(w14,w6,S1,w4);
+VLG  and #(16) and2(w16,in6,w14);
+VLG  and #(16) and3(w17,w6,S1,S2);
+VLG  and #(16) and2(w19,in7,w17);
+VLG  and #(16) and3(w20,S0,w5,w4);
+VLG  and #(16) and2(w21,in8,w20);
+VLG  and #(16) and3(w22,S0,w5,S2);
+VLG  or #(19) or3(Y0,w23,w24,w25);
+VLG  and #(16) and2(w28,in9,w22);
+VLG  and #(16) and3(w29,S0,S1,w4);
+VLG  and #(16) and3(w30,S0,S1,S2);
+VLG  and #(16) and2(w32,in10,w29);
+VLG  and #(16) and2(w34,in11,w30);
+VLG  or #(19) or3(w23,w3,w13,w16);
+VLG  or #(19) or3(w24,w21,w19,w28);
+VLG  or #(16) or2(w25,w32,w34);
+VLG endmodule
+FSYM

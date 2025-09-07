@@ -1,0 +1,69 @@
+DSCH 2.7a
+VERSION 05-05-2025 23:38:58
+BB(60,0,120,100)
+SYM  #MUX2.1
+BB(60,0,120,100)
+TITLE 70 -2  #MUX2.1
+MODEL 6000
+PROP                                                                                                                                                                                                           
+REC(65,5,50,90,r)
+VIS 5
+PIN(60,10,0.000,0.000)in4
+PIN(95,100,0.000,0.000)S2
+PIN(85,100,0.000,0.000)S1
+PIN(75,100,0.000,0.000)S0
+PIN(60,50,0.000,0.000)in8
+PIN(60,20,0.000,0.000)in5
+PIN(60,30,0.000,0.000)in6
+PIN(60,40,0.000,0.000)in7
+PIN(60,60,0.000,0.000)in9
+PIN(60,70,0.000,0.000)in10
+PIN(60,80,0.000,0.000)in11
+PIN(120,50,2.000,1.000)Y0
+LIG(60,10,65,10)
+LIG(95,95,95,100)
+LIG(85,95,85,100)
+LIG(75,95,75,100)
+LIG(60,50,65,50)
+LIG(60,20,65,20)
+LIG(60,30,65,30)
+LIG(60,40,65,40)
+LIG(60,60,65,60)
+LIG(60,70,65,70)
+LIG(60,80,65,80)
+LIG(115,50,120,50)
+LIG(65,5,65,95)
+LIG(65,5,115,5)
+LIG(115,5,115,95)
+LIG(115,95,65,95)
+VLG  module MUX2.1( in4,S2,S1,S0,in8,in5,in6,in7,
+VLG   in9,in10,in11,Y0);
+VLG   input in4,S2,S1,S0,in8,in5,in6,in7;
+VLG   input in9,in10,in11;
+VLG   output Y0;
+VLG   and #(16) and2(w3,in4,w2);
+VLG   and #(16) and3(w2,w4,w5,w6);
+VLG   not #(31) inv(w6,S0);
+VLG   not #(31) inv(w5,S1);
+VLG   not #(31) inv(w4,S2);
+VLG   and #(16) and2(w13,in5,w12);
+VLG   and #(16) and3(w12,w6,w5,S2);
+VLG   and #(16) and3(w14,w6,S1,w4);
+VLG   and #(16) and2(w16,in6,w14);
+VLG   and #(16) and3(w17,w6,S1,S2);
+VLG   and #(16) and2(w19,in7,w17);
+VLG   and #(16) and3(w20,S0,w5,w4);
+VLG   and #(16) and2(w21,in8,w20);
+VLG   and #(16) and3(w22,S0,w5,S2);
+VLG   or #(19) or3(Y0,w23,w24,w25);
+VLG   and #(16) and2(w28,in9,w22);
+VLG   and #(16) and3(w29,S0,S1,w4);
+VLG   and #(16) and3(w30,S0,S1,S2);
+VLG   and #(16) and2(w32,in10,w29);
+VLG   and #(16) and2(w34,in11,w30);
+VLG   or #(19) or3(w23,w3,w13,w16);
+VLG   or #(19) or3(w24,w21,w19,w28);
+VLG   or #(16) or2(w25,w32,w34);
+VLG  endmodule
+FSYM
+FFIG C:\Users\cttc\Desktop\MAHESWAR\MUX2p1...SYM

@@ -1,0 +1,97 @@
+// DSCH 2.7a
+// 22-05-2025 15:06:09
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\4 bit multiplier.sch
+
+module 4 bit multiplier( kbd11,kbd12,kbd13,kbd14,kbd21,kbd22,kbd23,kbd24,
+ display17,display16,display15,display14,display13,display12,display11,display10);
+ input kbd11,kbd12,kbd13,kbd14,kbd21,kbd22,kbd23,kbd24;
+ output display17,display16,display15,display14,display13,display12,display11,display10;
+ wire w49,w50,w51,w52,w53,w54,w55,w56;
+ wire w57,w58,w59,w60,w61,w62,w63,w64;
+ wire w65,w66,w67,w68,w69,w70,w71,w72;
+ wire w73,w74,w75,w76,w77,w78,w79,w80;
+ and #(16) and2(display10,kbd11,kbd21);
+ and #(23) and2(w17,kbd12,kbd21);
+ and #(23) and2(w18,kbd11,kbd22);
+ and #(30) and2(w20,kbd13,kbd21);
+ and #(23) and2(w21,kbd22,kbd12);
+ and #(23) and2(w22,kbd11,kbd23);
+ and #(23) and2(w26,kbd11,kbd24);
+ and #(23) and2(w27,kbd14,kbd21);
+ and #(30) and2(w28,kbd13,kbd22);
+ and #(23) and2(w29,kbd12,kbd23);
+ and #(30) and2(w35,kbd14,kbd24);
+ and #(23) and2(w36,kbd13,kbd23);
+ and #(23) and2(w37,kbd12,kbd24);
+ and #(30) and2(w43,kbd14,kbd23);
+ and #(30) and2(w44,kbd13,kbd24);
+ and #(23) and2(w48,kbd14,kbd24);
+ and #(29) and2_ha1(w19,w18,w17);
+ xor #(15) xor2_ha2(display11,w17,w18);
+ xor #(15) xor2_fu3(w49,w19,w20);
+ xor #(22) xor2_fu4(w23,w49,w21);
+ xor #(15) xor2_fu5(w50,w19,w20);
+ and #(15) and2_fu6(w51,w21,w50);
+ and #(15) and2_fu7(w52,w20,w19);
+ or #(29) or2_fu8(w24,w51,w52);
+ and #(29) and2_ha9(w25,w22,w23);
+ xor #(15) xor2_ha10(display12,w23,w22);
+ xor #(15) xor2_fu11(w53,w24,w25);
+ xor #(29) xor2_fu12(w30,w53,w27);
+ xor #(15) xor2_fu13(w54,w24,w25);
+ and #(15) and2_fu14(w55,w27,w54);
+ and #(15) and2_fu15(w56,w25,w24);
+ or #(29) or2_fu16(w31,w55,w56);
+ xor #(15) xor2_fu17(w57,w30,w28);
+ xor #(22) xor2_fu18(w32,w57,w29);
+ xor #(15) xor2_fu19(w58,w30,w28);
+ and #(15) and2_fu20(w59,w29,w58);
+ and #(15) and2_fu21(w60,w28,w30);
+ or #(29) or2_fu22(w33,w59,w60);
+ and #(22) and2_ha23(w34,w26,w32);
+ xor #(15) xor2_ha24(display13,w32,w26);
+ xor #(15) xor2_fu25(w61,w31,w33);
+ xor #(29) xor2_fu26(w38,w61,w34);
+ xor #(15) xor2_fu27(w62,w31,w33);
+ and #(15) and2_fu28(w63,w34,w62);
+ and #(15) and2_fu29(w64,w33,w31);
+ or #(22) or2_fu30(w39,w63,w64);
+ xor #(15) xor2_fu31(w65,w38,w35);
+ xor #(22) xor2_fu32(w40,w65,w36);
+ xor #(15) xor2_fu33(w66,w38,w35);
+ and #(15) and2_fu34(w67,w36,w66);
+ and #(15) and2_fu35(w68,w35,w38);
+ or #(29) or2_fu36(w41,w67,w68);
+ and #(29) and2_ha37(w42,w37,w40);
+ xor #(15) xor2_ha38(display14,w40,w37);
+ xor #(15) xor2_fu39(w69,w41,w42);
+ xor #(22) xor2_fu40(w45,w69,w39);
+ xor #(15) xor2_fu41(w70,w41,w42);
+ and #(15) and2_fu42(w71,w39,w70);
+ and #(15) and2_fu43(w72,w42,w41);
+ or #(29) or2_fu44(w46,w71,w72);
+ xor #(15) xor2_fu45(w73,w43,w44);
+ xor #(15) xor2_fu46(display15,w73,w45);
+ xor #(15) xor2_fu47(w74,w43,w44);
+ and #(15) and2_fu48(w75,w45,w74);
+ and #(15) and2_fu49(w76,w44,w43);
+ or #(29) or2_fu50(w47,w75,w76);
+ xor #(15) xor2_fu51(w77,w46,w47);
+ xor #(15) xor2_fu52(display16,w77,w48);
+ xor #(15) xor2_fu53(w78,w46,w47);
+ and #(15) and2_fu54(w79,w48,w78);
+ and #(15) and2_fu55(w80,w47,w46);
+ or #(15) or2_fu56(display17,w79,w80);
+endmodule
+
+// Simulation parameters in Verilog Format
+
+// Simulation parameters
+// kbd11 CLK 10 10
+// kbd12 CLK 20 20
+// kbd13 GND
+// kbd14 GND
+// kbd21 CLK 40 40
+// kbd22 CLK 80 80
+// kbd23 GND
+// kbd24 GND

@@ -1,0 +1,22 @@
+// DSCH 2.7a
+// 22-05-2025 15:32:13
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\COMPARATOR CIRCUIT.sch
+
+module COMPARATOR CIRCUIT( in1,in2,E,L,G);
+ input in1,in2;
+ output E,L,G;
+ not #(10) inv(w3,in1);
+ xnor #(16) xnor2(E,in1,in2);
+ and #(16) and2(L,w3,in2);
+ not #(10) inv(w6,in2);
+ and #(16) and2(G,w6,in1);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 in1=~in1;
+#2000 in2=~in2;
+
+// Simulation parameters
+// in1 CLK 10 10
+// in2 CLK 20 20

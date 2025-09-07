@@ -1,0 +1,33 @@
+USER SYMBOL by DSCH 2.7a
+DATE 24-05-2025 16:32:07
+SYM  #D REGISTER DESIGN
+BB(0,0,60,40)
+TITLE 10 -2  #D REGISTER DESIGN
+MODEL 6000
+REC(5,5,50,30)
+PIN(0,10,0.00,0.00)RST
+PIN(15,40,0.00,0.00)clk2
+PIN(0,20,0.00,0.00)D
+PIN(60,20,2.00,1.00)out1
+PIN(60,10,2.00,1.00)out2
+LIG(0,10,5,10)
+LIG(15,35,15,40)
+LIG(0,20,5,20)
+LIG(55,20,60,20)
+LIG(55,10,60,10)
+LIG(5,5,5,35)
+LIG(5,5,55,5)
+LIG(55,5,55,35)
+LIG(55,35,5,35)
+VLG module D REGISTER DESIGN( RST,clk2,D,out1,out2);
+VLG  input RST,clk2,D;
+VLG  output out1,out2;
+VLG  nand #(13) nand2(w3,clk2,w2);
+VLG  nand #(13) nand2(w5,w4,clk2);
+VLG  nand #(20) nand2(out1,out2,w3);
+VLG  nand #(20) nand2(out2,w5,out1);
+VLG  not #(10) inv(w9,RST);
+VLG  and #(23) and2(w2,w9,D);
+VLG  not #(10) inv(w4,w2);
+VLG endmodule
+FSYM

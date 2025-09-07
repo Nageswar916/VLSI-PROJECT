@@ -1,0 +1,55 @@
+// DSCH 2.7a
+// 20-05-2025 14:12:36
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\MUX2.sch
+
+module MUX2( S0,S1,S2,i0,i1,i2,i3,i5,
+ i6,i4,out1);
+ input S0,S1,S2,i0,i1,i2,i3,i5;
+ input i6,i4;
+ output out1;
+ not #(24) inv(w4,S0);
+ not #(24) inv(w5,S1);
+ not #(31) inv(w6,S2);
+ and #(16) and3(w8,w4,w5,w6);
+ and #(16) and2(w9,i0,w8);
+ and #(16) and3(w11,w6,w5,S0);
+ and #(16) and2(w12,i1,w11);
+ and #(16) and3(w13,w6,S1,w4);
+ and #(16) and2(w15,i2,w13);
+ and #(16) and3(w20,S0,S1,w6);
+ and #(16) and3(w21,S2,w5,w4);
+ and #(16) and3(w22,S0,S2,S1);
+ and #(16) and3(w23,S2,S1,S0);
+ and #(16) and2(w24,i3,w20);
+ and #(16) and2(w25,i4,w21);
+ and #(16) and2(w26,i5,w22);
+ and #(16) and2(w27,i6,w23);
+ or #(19) or3(w28,w9,w12,w15);
+ or #(19) or3(w29,w24,w25,w26);
+ or #(19) or3(out1,w28,w29,w27);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 S0=~S0;
+#2000 S1=~S1;
+#4000 S2=~S2;
+#8000 i0=~i0;
+#16000 i1=~i1;
+#32000 i2=~i2;
+#64000 i3=~i3;
+#128000 i5=~i5;
+#256000 i6=~i6;
+#512000 i4=~i4;
+
+// Simulation parameters
+// S0 CLK 10 10
+// S1 CLK 20 20
+// S2 CLK 40 40
+// i0 CLK 80 80
+// i1 CLK 160 160
+// i2 CLK 320 320
+// i3 CLK 640 640
+// i5 CLK 1280 1280
+// i6 CLK 2560 2560
+// i4 CLK 5120 5120

@@ -1,0 +1,23 @@
+// DSCH 2.7a
+// 22-05-2025 16:47:35
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\SR.sch
+
+module SR( in1,in2,clk1,out1,out2);
+ input in1,in2,clk1;
+ output out1,out2;
+ nand #(13) nand2(w4,clk1,in1);
+ nand #(13) nand2(w5,in2,clk1);
+ nand #(20) nand2(out1,out2,w4);
+ nand #(20) nand2(out2,w5,out1);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 in1=~in1;
+#2000 in2=~in2;
+#1000 clk1=~clk1;
+
+// Simulation parameters
+// in1 CLK 10 10
+// in2 CLK 20 20
+// clk1 CLK 10.00 10.00

@@ -1,0 +1,27 @@
+// DSCH 2.7a
+// 26-05-2025 15:49:47
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\60 COUNTER.sch
+
+module 60 COUNTER( clk1,in2,display27,display26,display25,display24,display23,display22,
+ display21,display20);
+ input clk1,in2;
+ output display27,display26,display25,display24,display23,display22,display21,display20;
+ dreg #(19) dreg1(display20,w1,w1,w2,clk1);
+ dreg #(19) dreg2(display21,w5,w5,w2,display20);
+ dreg #(19) dreg3(display22,w7,w7,w2,display21);
+ dreg #(19) dreg4(display24,w10,w10,w2,display23);
+ dreg #(19) dreg5(display23,w13,w13,w2,display22);
+ and #(16) and3(w15,display23,display24,display25);
+ or #(51) or2(w2,in2,w16);
+ dreg #(19) dreg6(display25,w17,w17,w2,display24);
+ and #(16) and2(w16,display22,w15);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#250 clk1=~clk1;
+#1000 in2=~in2;
+
+// Simulation parameters
+// clk1 CLK 2.500 2.500
+// in2 CLK 10 10

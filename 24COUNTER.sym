@@ -1,0 +1,44 @@
+USER SYMBOL by DSCH 2.7a
+DATE 26-05-2025 15:50:21
+SYM  #24 COUNTER
+BB(0,0,55,90)
+TITLE 10 -2  #24 COUNTER
+MODEL 6000
+REC(5,5,45,80)
+PIN(0,20,0.00,0.00)clk1
+PIN(0,10,0.00,0.00)in2
+PIN(55,10,2.00,1.00)display17
+PIN(55,20,2.00,1.00)display16
+PIN(55,30,2.00,1.00)display15
+PIN(55,40,2.00,1.00)display14
+PIN(55,50,2.00,1.00)display13
+PIN(55,60,2.00,1.00)display12
+PIN(55,70,2.00,1.00)display11
+PIN(55,80,2.00,1.00)display10
+LIG(0,20,5,20)
+LIG(0,10,5,10)
+LIG(50,10,55,10)
+LIG(50,20,55,20)
+LIG(50,30,55,30)
+LIG(50,40,55,40)
+LIG(50,50,55,50)
+LIG(50,60,55,60)
+LIG(50,70,55,70)
+LIG(50,80,55,80)
+LIG(5,5,5,85)
+LIG(5,5,50,5)
+LIG(50,5,50,85)
+LIG(50,85,5,85)
+VLG module 24 COUNTER( clk1,in2,display17,display16,display15,display14,display13,display12,
+VLG  display11,display10);
+VLG  input clk1,in2;
+VLG  output display17,display16,display15,display14,display13,display12,display11,display10;
+VLG  dreg #(19) dreg7(display10,w1,w1,w2,clk1);
+VLG  dreg #(19) dreg8(display11,w5,w5,w2,display10);
+VLG  dreg #(19) dreg9(display12,w7,w7,w2,display11);
+VLG  dreg #(19) dreg10(display13,w10,w10,w2,display12);
+VLG  and #(16) and2(w13,display14,display13);
+VLG  or #(44) or2(w2,in2,w13);
+VLG  dreg #(19) dreg11(display14,w14,w14,w2,display13);
+VLG endmodule
+FSYM

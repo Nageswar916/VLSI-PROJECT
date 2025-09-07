@@ -1,0 +1,26 @@
+USER SYMBOL by DSCH 2.7a
+DATE 05-05-2025 23:28:21
+SYM  #half adder
+BB(0,0,30,30)
+TITLE 10 -2  #half adder
+MODEL 6000
+REC(5,5,20,20)
+PIN(0,20,0.00,0.00)A
+PIN(0,10,0.00,0.00)B
+PIN(30,20,2.00,1.00)carry
+PIN(30,10,2.00,1.00)sum
+LIG(0,20,5,20)
+LIG(0,10,5,10)
+LIG(25,20,30,20)
+LIG(25,10,30,10)
+LIG(5,5,5,25)
+LIG(5,5,25,5)
+LIG(25,5,25,25)
+LIG(25,25,5,25)
+VLG module half adder( A,B,carry,sum);
+VLG  input A,B;
+VLG  output carry,sum;
+VLG  and #(16) and2(carry,A,B);
+VLG  xor #(16) xor2(sum,B,A);
+VLG endmodule
+FSYM

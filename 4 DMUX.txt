@@ -1,0 +1,25 @@
+// DSCH 2.7a
+// 19-05-2025 17:03:30
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\4 DMUX.sch
+
+module 4 DMUX( S0,S1,in3,out1,out2,out3,out4);
+ input S0,S1,in3;
+ output out1,out2,out3,out4;
+ and #(16) and3(out2,w1,S0,in3);
+ not #(17) inv(w1,S1);
+ not #(45) inv(S0,S0);
+ and #(16) and3(out1,S0,w1,in3);
+ and #(16) and3(out3,S1,S0,in3);
+ and #(16) and3(out4,S1,S0,in3);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 S0=~S0;
+#2000 S1=~S1;
+#4000 in3=~in3;
+
+// Simulation parameters
+// S0 CLK 10 10
+// S1 CLK 20 20
+// in3 CLK 40 40

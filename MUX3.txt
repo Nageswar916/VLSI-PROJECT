@@ -1,0 +1,20 @@
+// DSCH 2.7a
+// 20-05-2025 14:06:29
+// C:\Users\cttc\Desktop\NAGESWAR VLSI\MUX3.sch
+
+module MUX3( S0,in1,out2,out1);
+ input S0,in1;
+ output out2,out1;
+ not #(10) inv(w3,S0);
+ and #(16) and2(out1,in1,S0);
+ and #(16) and2(out2,in1,w3);
+endmodule
+
+// Simulation parameters in Verilog Format
+always
+#1000 S0=~S0;
+#2000 in1=~in1;
+
+// Simulation parameters
+// S0 CLK 10 10
+// in1 CLK 20 20

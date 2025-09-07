@@ -1,0 +1,70 @@
+USER SYMBOL by DSCH 2.7a
+DATE 22-05-2025 15:46:53
+SYM  #ALU
+BB(0,0,40,70)
+TITLE 10 -2  #ALU
+MODEL 6000
+REC(5,5,30,60)
+PIN(0,60,0.00,0.00)A
+PIN(0,50,0.00,0.00)B
+PIN(0,40,0.00,0.00)C
+PIN(0,30,0.00,0.00)in4
+PIN(0,20,0.00,0.00)in5
+PIN(0,10,0.00,0.00)in6
+PIN(40,30,2.00,1.00)out1
+LIG(0,60,5,60)
+LIG(0,50,5,50)
+LIG(0,40,5,40)
+LIG(0,30,5,30)
+LIG(0,20,5,20)
+LIG(0,10,5,10)
+LIG(35,30,40,30)
+LIG(5,5,5,65)
+LIG(5,5,35,5)
+LIG(35,5,35,65)
+LIG(35,65,5,65)
+VLG module ALU( A,B,C,in4,in5,in6,out1);
+VLG  input A,B,C,in4,in5,in6;
+VLG  output out1;
+VLG  wire w16,w17,w18,w19,w20,w21,w22,w23;
+VLG  wire w24,w25,w26,w27,w28,w29,w30,w31;
+VLG  wire w32,w33,w34,w35,w36,w37,w38,w39;
+VLG  wire w40,w41,w42;
+VLG  nand #(13) nand2(w8,B,A);
+VLG  xor #(16) xor2(w14,A,B);
+VLG  and #(15) and2_MU1(w17,w4,w16);
+VLG  and #(15) and3_MU2(w16,w18,w19,w20);
+VLG  not #(44) inv_MU3(w20,in6);
+VLG  not #(44) inv_MU4(w19,in5);
+VLG  not #(44) inv_MU5(w18,in4);
+VLG  and #(15) and2_MU6(w22,w9,w21);
+VLG  and #(15) and3_MU7(w21,w20,w19,in4);
+VLG  and #(15) and3_MU8(w23,w20,in5,w18);
+VLG  and #(15) and2_MU9(w24,w10,w23);
+VLG  and #(15) and3_MU10(w25,w20,in5,in4);
+VLG  and #(15) and2_MU11(w26,w11,w25);
+VLG  and #(15) and3_MU12(w27,in6,w19,w18);
+VLG  and #(15) and2_MU13(w28,w8,w27);
+VLG  and #(15) and3_MU14(w29,in6,w19,in4);
+VLG  or #(17) or3_MU15(out1,w30,w31,w32);
+VLG  and #(15) and2_MU16(w33,w12,w29);
+VLG  and #(15) and3_MU17(w34,in6,in5,w18);
+VLG  and #(15) and3_MU18(w35,in6,in5,in4);
+VLG  and #(15) and2_MU19(w36,w13,w34);
+VLG  and #(15) and2_MU20(w37,w14,w35);
+VLG  or #(17) or3_MU21(w30,w17,w22,w24);
+VLG  or #(17) or3_MU22(w31,w28,w26,w33);
+VLG  or #(15) or2_MU23(w32,w36,w37);
+VLG  xor #(15) xor2_HA24(w10,B,A);
+VLG  not #(12) inv_HA25(w38,B);
+VLG  and #(15) and2_HA26(w11,A,w38);
+VLG  and #(15) and2_ha27(w9,B,A);
+VLG  xor #(15) xor2_ha28(w4,A,B);
+VLG  xor #(15) xor2_fu29(w39,A,B);
+VLG  xor #(15) xor2_fu30(w12,w39,C);
+VLG  xor #(15) xor2_fu31(w40,A,B);
+VLG  and #(15) and2_fu32(w41,C,w40);
+VLG  and #(15) and2_fu33(w42,B,A);
+VLG  or #(15) or2_fu34(w13,w41,w42);
+VLG endmodule
+FSYM
